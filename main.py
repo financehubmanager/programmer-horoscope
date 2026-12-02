@@ -19,6 +19,9 @@ def main() -> None:
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
     os.chmod("/output/entry.txt", 0o644)
+    # Read back and verify: the file must hold exactly the line, byte for byte.
+    with open("/output/entry.txt", encoding="utf-8", newline="") as f:
+        assert f.read() == LINE + "\n", "entry.txt does not match the line"
 
 
 if __name__ == "__main__":
